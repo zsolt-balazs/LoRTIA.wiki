@@ -16,3 +16,4 @@ Contents:
 
 [PacBio]: https://www.pacb.com/
 [Nanopore]: https://nanoporetech.com/
+[Alternative usage]: https://github.com/zsolt-balazs/LoRTIA/wiki/Alternative-Usage
