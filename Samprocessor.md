@@ -46,6 +46,8 @@ if an intron starts in this region, the adapter will be classified as 'out of pl
 ### Creating dictionaries
 Read ends where adapters were identified (either with or without template-switching) as well as introns are listed in `TSV` files.
 
+
+### Help menu
 `Samprocessor.py --help`
 ```sh
 usage: Samprocessor.py [-h] [--match_score [float]] [--mismatch_score [float]]
