@@ -17,7 +17,7 @@ Each kept and mapped alignment file is processed which includes:
    * At least one adapter has to be determined, and no contradicting adapter information is allowed, otherwise the mapping quality is set to 0 and the alignment is marked as QC_FAIL (but as no alignment can stay without read strand in the `SAM` file, the original alignment of the mapping is kept.
 * the identifying introns
    * potential introns are identified based on the presence of the cigar `N`. An intron must not be preceded by an insertion longer than specified by the `insert_before_intron` argument. Furthermore, introns cannot be flanked by "false exons", otherwise they will not be classified as an intron, but as "gaps".
-* Finally the output `BAM file` is sorted (by read start positions) and indexed.
+* Finally the output `BAM` file is sorted (by read start positions) and indexed.
 
 Explanation of constants for adapter search: 
 ```txt
