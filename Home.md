@@ -16,4 +16,13 @@ Contents:
 
 [PacBio]: https://www.pacb.com/
 [Nanopore]: https://nanoporetech.com/
+[Test usage]: https://github.com/zsolt-balazs/LoRTIA/wiki/Test-usage
+[Inputs]: https://github.com/zsolt-balazs/LoRTIA/wiki/Inputs
+[Outputs]: https://github.com/zsolt-balazs/LoRTIA/wiki/Outputs
+[Running modules separately]: https://github.com/zsolt-balazs/LoRTIA/wiki/Running-modules-separately
+[Samprocessor]: https://github.com/zsolt-balazs/LoRTIA/wiki/Samprocessor
+[Stats]: https://github.com/zsolt-balazs/LoRTIA/wiki/Stats
+[Gff_creator]: https://github.com/zsolt-balazs/LoRTIA/wiki/Gff_creator
+[Transcript_Annotator]: https://github.com/zsolt-balazs/LoRTIA/wiki/Transcript_Annotator
+[Sum_gffs]:https://github.com/zsolt-balazs/LoRTIA/wiki/Sum_gffs
 [Alternative usage]: https://github.com/zsolt-balazs/LoRTIA/wiki/Alternative-Usage
