@@ -11,7 +11,13 @@ If two alignments with the same read name are overlapping, the longest alignment
 ### Creating the out_put `BAM` file
 Each kept and mapped alignment file is processed which includes:
 * the identification of adapters
-   * 3' and 5' adapters are searched for in 
+   * 3' and 5' adapters are searched for at both ends of the reads
+   * 3' and 5' adapter statuses for both the left and the right ends of each alignment can either be "missing", "correct", "potential template switching", "false exon" or "out of place". For more information on this read the Wiki page of the [outputs].
+* determining read orientation based on the adapters
+   * At least one adapter has to be determined, and no contradicting adapter information is allowed, otherwise the mapping quality is set to 0 and the alignment is marked as QC_FAIL (but as no alignment can stay without read strand in the `SAM` file, the original alignment of the mapping is kept.
+* the identifying introns
+   * potential introns are identified based on the presence of the cigar `N`. An intron must not be preceded by an insertion longer than specified by the `insert_before_intron` argument. Furthermore, introns cannot be flanked by "false exons", otherwise they will not be classified as an intron, but as "gaps".
+* Finally the output `BAM file` is sorted (by read start positions) and indexed.
 
 Explanation of constants for adapter search: 
 ```txt
@@ -36,6 +42,9 @@ how many bases are allowed between the start of the alignment and the adapter
                       FIRST_EXON:--------------------------------------
 if an intron starts in this region, the adapter will be classified as 'out of place',
 ```
+
+### Creating dictionaries
+Read ends where adapters were identified (either with or without template-switching) as well as introns are listed in `TSV` files.
 
 `Samprocessor.py --help`
 ```sh
@@ -146,3 +155,4 @@ optional arguments:
                         would be mapped to the complementary strand. The
                         default value is 20 nts.
 ```
+[outputs]: https://github.com/zsolt-balazs/LoRTIA/wiki/Outputs
