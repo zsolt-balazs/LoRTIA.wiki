@@ -1,3 +1,43 @@
+This page describes the usage of the Samprocessor.py module.
+
+The Samprocessor module takes an aligned `SAM` or `BAM` file (ATTENTION: If you use `minimap2` to align the files, either remove the secondary alignments, or run `minimap2` using the `-Y` flag). 
+
+### Sorting
+The alignment file is first sorted by read name. The alignments with the same read name are compared to each other. This step is necessary in order to analyze the multiple alignments of each read.
+
+### Dealing with multiple alignments of the same read
+If two alignments with the same read name are overlapping, the longest alignment is kept. The non-overlapping alingments of the same read are renamed according to the following: the read name of the alignment will change from `readname` to `readname_1`, `readname_2` and so on. This step is necessary to make sure that each alignment has a unique name and and also to make sure that one nucleotide fragment is only represented once at a given genomic locus.
+
+### Creating the out_put `BAM` file
+Each kept and mapped alignment file is processed which includes:
+* the identification of adapters
+   * 3' and 5' adapters are searched for in 
+
+Explanation of constants for adapter search: 
+```txt
+S: softclip      M: Match (alignment)
+
+ SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+    |____________ADAPTER________|
+    -----------------------------: CHECK_IN_SOFT
+    how many nucleotides are checked from the softclip
+
+ SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+                                 ADAPTER\
+                  CHECK_IN_MATCH:-----
+how many nucleotides are checked from the beginning of the alignment
+
+ SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+        |______ADAPTER______|
+        CHECK_FROM_ALIGNMENT:---
+how many bases are allowed between the start of the alignment and the adapter
+
+ SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+                      FIRST_EXON:--------------------------------------
+if an intron starts in this region, the adapter will be classified as 'out of place',
+```
+
+`Samprocessor.py --help`
 ```sh
 usage: Samprocessor.py [-h] [--match_score [float]] [--mismatch_score [float]]
                        [--gap_open_score [float]] [--gap_extend_score [float]]
