@@ -10,7 +10,7 @@ In case of introns, the number of reads supporting a given intron divided by the
 ## Help menu
 `Stats.py --help`
 
-```sh
+```
 usage: Stats.py [-h] [-w [integer]] [-r [reference_fasta]] [-m [integer]]
                 [-f [string]] [-b [integer]] [-i [integer]]
                 [--rare_intron [float]] [--match_score [float]]
