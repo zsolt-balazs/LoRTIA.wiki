@@ -1,9 +1,8 @@
 This page describes the Gff_creator module.
 
-The Stats module takes an aligned requires a coverage file and a tab-separated value (TSV) file listing the positions of the detected features. The output files will contain the statistics of a given feauture in a TSV format. If the features of interest are introns, the reference FASTA file also has to be specified using the --reference argument. The LoRTIA pipeline runs the Stats.py script for the l3, l5, r3, r5 and in feature files separately.
+The Gff_creator module takes a `prefix` of `Stats.py` output files and a `feature`, where the `prefix` is generally the same as the `prefix` in the `prefix.sam` file that was processed by the LoRTIA toolkit and `feature` can either be `tss`, `tes` or `intron`. Please note that if you are not running the script from the same directory where the files are located, the whole path to the files has to be specified with the `prefix` argument. If `tss` is specified, the module looks for files with names of `prefix_l5_tss.tsv` and `prefix_r5_tss.tsv`. If the `feature` is `tes` then `prefix_l3_tes.tsv` and `prefix_r3_tes.tsv` files are searched for. If the `feature` argument is `intron`, then the `prefix_intron.tsv` file is used.
 
-This module gathers coverage information about each potential feature, also determines the number of potential features in a given window (specified by the --window[50] argument) and picks the feature with the highest number of supporting reads in a smaller window (specified by the --wobble[10] argument). If there are peaks of the same height, the outermost (the most upstream if the feature is a TSS or the most downstream if the feature is a TES) peak will be picked. The Poisson or the negative binomial distribution is determined based on the number of potential features in a larger window (101 nt wide per default) around the feature of interest. A feature is only qualified if it is a local maximum, if it passes the minimum number of supporting reads (--minimum[2]) filter and the minimum ratio of coverage filter (--ratio[0.001]). The significance of all qualified features is tested against the Poisson or the negative binomial distributions. The p-value is corrected using the Bonferroni method.
-
+This module gathers selects those transcript features that have passed the qualification criteria specified in the Stats module and outputs them into a `prefix_feature.gff3` file. The `--significance` argument can be specified to only include TSS or TES features that significantly differ from the given distribution. Options include `poisson` and `negative binomial`. If `--significance` is not specified, all the qualified features are included in the output `GFF` file.
 
 ## Help menu
 
@@ -37,5 +36,5 @@ optional arguments:
                         Accept only those introns which have the GTAG, GCAG,
                         ATAC consensus sequences. Type True to enable this. By
                         default every qualified intron is selected.
-```txt
+```
 
