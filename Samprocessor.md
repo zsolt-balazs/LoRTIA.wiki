@@ -51,7 +51,7 @@ The script runs `bedtools genomecov` three times, to generate coverage files for
 
 ### Help menu
 `Samprocessor.py --help`
-```sh
+```txt
 usage: Samprocessor.py [-h] [--match_score [float]] [--mismatch_score [float]]
                        [--gap_open_score [float]] [--gap_extend_score [float]]
                        [-3 [string]] [-5 [string]] [--five_score [float]]
