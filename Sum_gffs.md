@@ -1,5 +1,9 @@
 This page describes the Sum_gffs module.
 
+The `Sum_gffs.py` module sums the feature counts among a list of files specified by the `listfile` and outputs a merged table that contains the feature counts for each file. This module can be used to summarize the LoRTIA outputs of multiple samples. This module is not part of the LoRTIA pipeline, it can only be run separately.
+
+The module regards features that are no further than `--wobble[10]` nucleotides away from each other as one feature. The `--wobble[10]` argument is not used when characterizing introns.
+
 ## Help menu
 
 `Sum_gffs.py --help`
