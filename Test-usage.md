@@ -1,15 +1,15 @@
 After cloning the repository, you can test the toolkit on a test dataset. This dataset is a simulated data that has no biological significance. The test dataset contains a ```reference``` file and a ```reads``` file that contains simulated reads that meant to align to the reference genome. The reads have a substantial number of errors compared to the reference file which is meant to simulate the error rate of nanopore reads in 2018. Today, the nanopore reads contain markedly fewer errors.
 
-Prior to running the LoRTIA pipeline, the reads have to be aligned to the reference genome. The recommended aligner is minimap2. Run minimap2 on the test dataset using the following command:
+Prior to running the ```LoRTIA``` pipeline, the reads have to be aligned to the reference genome. The recommended aligner is ```minimap2```. Run ```minimap2``` on the test dataset using the following command:
 
 ```sh
 minimap2 -ax splice -Y -C5 LoRTIA/test/syntheticon.fasta LoRTIA/test/test_reads.fasta > LoRTIA/test/test.sam
 ```
-It is crucial to run minimap2 with the -Y option, otherwise the pipeline cannot process secondary alignments.
+It is crucial to run ```minimap2``` with the ```-Y``` option, otherwise the pipeline cannot process secondary alignments.
 
 In case you cannot or do not want to run an aligner on your machine, the alignment of the test is already supplied in the `test` folder. The test alignment was created by the above specified command.
 
-When your alignment is ready (for such a small file it should not take more than 30s CPU time), you can run the LoRTIA pipeline on the test dataset.
+When your alignment is ready (for such a small file it should not take more than 30s CPU time), you can run the ```LoRTIA``` pipeline on the test dataset.
 
 ```sh
 LoRTIA/LoRTIA -f True -s poisson LoRTIA/test/test.sam LoRTIA/test/test-output LoRTIA/test/syntheticon.fasta
