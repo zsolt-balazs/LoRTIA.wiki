@@ -2,10 +2,10 @@ This page describes the usage of the Stats.py module.
 
 The Stats module takes an aligned requires a coverage file and a tab-separated value (`TSV)` file listing the positions of the detected features. The output files will contain the statistics of a given feauture in a `TSV` format. If the features of interest are introns, the reference `FASTA` file also has to be specified using the `--reference` argument. The LoRTIA pipeline runs the Stats.py script for the `l3`, `l5`, `r3`, `r5` and `in` feature files separately.
 
-This module gathers coverage information about each potential feature, also determines the number of potential features in a given window (specified by the `--window[50]` argument) and picks the feature with the highest number of supporting reads in a smaller window (specified by the `--wobble[10]` argument). If there are peaks of the same height, the outermost (the most upstream if the feature is a TSS or the most downstream if the feature is a TES) peak will be picked. The Poisson or the negative binomial distribution is determined based on the number of potential features in a larger window (101 nt wide per default) around the feature of interest. A feature is only qualified if it is a local maximum, if it passes the minimum number of supporting reads (`--minimum[2]`) filter and the minimum ratio of coverage filter (`--ratio[0.001]`). The significance of all qualified features is tested against the Poisson or the negative binomial distributions. The p-value is corrected using the Bonferroni method.
+This module gathers coverage information about each potential feature, also determines the number of potential features in a given window (specified by the `--window[50]` argument) and picks the feature with the highest number of supporting reads in a smaller window (specified by the `--wobble[10]` argument). If there are peaks of the same height, the outermost (the most upstream if the feature is a TSS or the most downstream if the feature is a TES) peak will be picked. The Poisson or the negative binomial distribution is determined based on the number of potential features in a larger window (101 nt wide per default) around the feature of interest. The size of this window is defined by the `--window[50]` argument by determining the number of nucleotides that should be taken into consideration both upstream and downstream of a given nucleotide. A feature is only qualified if it is a local maximum, if it passes the minimum number of supporting reads (`--minimum[2]`) filter and the minimum ratio of coverage filter (`--ratio[0.001]`). The significance of all qualified features is tested against the Poisson or the negative binomial distributions defined by the `--significance` argument. The p-value is corrected using the Bonferroni method.
 
 ### Introns
-In case of introns, the number of reads supporting a given intron divided by the number of reads supporting the peak intron in its small window vicinity has to be higher than the rare intron ratio defined by the `--rare-intron[0.05]` argument (the +/- wobble is calculated both from the donor and the acceptor sites, and only those other introns count whose donor and acceptor sites are both inside these two windows). The genomic sequences flanking the introns are also extracted from the `--reference` file and are used to determine consensus usage and the possibility of template switching. The orientation of introns is determined based on the presence of a consensus sequence, therefore introns with GT/AG flanking sequences are considered +, while those with CT/AG are -.
+In case of introns, the number of reads supporting a given intron divided by the number of reads supporting the peak intron in its small window vicinity has to be higher than the rare intron ratio defined by the `--rare-intron[0.05]` argument (the +/- wobble is calculated both from the donor and the acceptor sites, and only those other introns count whose donor and acceptor sites are both inside these two windows). The genomic sequences flanking the introns are also extracted from the `--reference` file and are used to determine consensus usage and the possibility of template switching. The orientation of introns is determined based on the presence of a consensus sequence, therefore introns with GT/AG flanking sequences are considered +, while those with CT/AG are -. Otherwise the `--minimum[2]` argument works the same way as it does in case of the other features.
 
 ## Help menu
 `Stats.py --help`
@@ -32,12 +32,13 @@ optional arguments:
   -h, --help            show this help message and exit
   -w [integer], --window [integer]
                         The window that is examined when calculating the
-                        Poisson distribution. Setting low values finds false
-                        positives in a noisy data, while setting high values
-                        leads to false negatives due to the different
-                        transcriptional activity of different genomic regions.
-                        The default value is 50, which translates to a 101 nt
-                        bin (examined nucleotide +/- 50 nucleotides).
+                        Poisson and negative binomial distributions. Setting
+                        low values finds false positives in a noisy data,
+                        while setting high values leads to false negatives
+                        due to the different transcriptional activity of
+                        different genomic regions. The default value is 50,
+                        which translates to a 101 nt bin (examined nucleotide
+                        +/- 50 nucleotides).
   -r [reference_fasta], --reference [reference_fasta]
                         The reference fasta file. Template-switching in the
                         case of putative introns is going to be checked
